@@ -1,3 +1,4 @@
+import "dotenv/config"
 import express from "express";
 import client from "prom-client";
 
@@ -9,9 +10,9 @@ client.collectDefaultMetrics();
 
 // setting up an counter for total http requests handelled by the server in lifetime
 const httpRequests = new client.Counter({
-  name: "http-requests-total",
+  name: "http_requests_total",
   help: "total http requests",
-  labelNames: ["methods", "route", "status"],
+  labelNames: ["method", "route", "status"],
 });
 
 // middleware for incrementing and loggin the requests
@@ -27,7 +28,8 @@ app.use((req, res, next) => {
   next();
 });
 
-app.get("/health", async (_req, req) => {
+app.get("/health", async (_req, res) => {
+  res.send("hitted the health route..!!")
   res.set("Content-Type", client.register.contentType);
   res.end(await client.register.metrics());
 });
