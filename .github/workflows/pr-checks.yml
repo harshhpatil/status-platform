@@ -1,38 +1,31 @@
-name: PR Checks
-
-on: 
-  pull_request:
-    branches: [main]
-    
+---
 jobs:
-  terraform-check:
-    name: Terraform-validate
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: terraform
-    steps:
-      - name: Checkout Code
-        uses: actions/checkout@v4
-
-      - name: Setup Terraform
-        uses: hashicorp/setup-terraform@v3
-
-      - name: Check formatting
-        run: terraform fmt -check -recursive
-
-      - name: Terraform Init
-        run: terraform init -backend=false
-
-      - name: Terraform validate
-        run: terraform validate
-
-  docker-build-check: 
+  docker-build-check:
     name: Docker build
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
-
       - name: Build API Image
         run: docker build -t status-platform-api:ci ./app
+  terraform-check:
+    defaults:
+      run:
+        working-directory: terraform
+    name: Terraform-validate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+      - name: Check formatting
+        run: terraform fmt -check -recursive
+      - name: Terraform Init
+        run: terraform init -backend=false
+      - name: Terraform validate
+        run: terraform validate
+name: PR Checks
+'on':
+  pull_request:
+    branches: [main]
